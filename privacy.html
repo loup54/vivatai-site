@@ -48,7 +48,7 @@
   <p>We do <strong>not</strong> collect your name, email address, device data, location, or any other personal information unless you volunteer it in a message.</p>
   <h2>How your data is used</h2>
   <p>Your message is sent to <span class="highlight">Anthropic's Claude API</span> along with your institution's knowledge base to generate a relevant response. Anthropic processes messages in accordance with their own <a href="https://www.anthropic.com/legal/privacy" target="_blank">Privacy Policy</a>. Anthropic does not use API data to train models.</p>
-  <p>Your conversation history is held <strong>in server memory only</strong> for the duration of your active session (up to 20 message turns). It is not written to a database or retained after the session ends.</p>
+  <p>Your conversation history is held <strong>in server memory only</strong>, trimmed to your last 20 message turns. It is not written to a database, and is lost entirely when the server restarts (deploys happen periodically).</p>
   <h2>Your institution's knowledge base</h2>
   <p>Each institution provides its own knowledge base (timetables, policies, contacts). This data is:</p>
   <ul><li>Loaded into memory when the bot starts</li><li>Accessible only to users messaging that institution's bot</li><li>Not shared with other institutions</li><li>Controlled entirely by the institution — they can request removal at any time</li></ul>
