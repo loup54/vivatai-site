@@ -15,7 +15,7 @@
   --gold:#C9A84C;
   --gold-light:#F0D080;
   --white:#FFFFFF;
-  --muted:rgba(255,255,255,0.55);
+  --muted:rgba(255,255,255,0.72);
   --card:#1A2D5A;
   --card2:#162448;
 }
@@ -23,7 +23,7 @@ body{background:var(--navy);font-family:'Inter',sans-serif;min-height:100vh;disp
 .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:640px}
 .wordmark{font-family:'Fraunces',serif;font-size:28px;color:var(--gold);letter-spacing:1px;margin-bottom:32px;opacity:0.8}
 .card{background:rgba(26,45,90,0.6);border:0.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:40px 32px;width:100%;position:relative;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.close-btn{position:absolute;top:14px;right:16px;color:rgba(255,255,255,0.3);font-size:20px;text-decoration:none;line-height:1;transition:color 0.2s}
+.close-btn{position:absolute;top:14px;right:16px;color:rgba(255,255,255,0.75);font-size:20px;text-decoration:none;line-height:1;transition:color 0.2s}
 .close-btn:hover{color:rgba(255,255,255,0.7)}
 .scene{display:none;flex-direction:column;align-items:center;text-align:center;width:100%;animation:fadeIn 0.5s ease}
 .scene.active{display:flex}
@@ -81,44 +81,49 @@ body{background:var(--navy);font-family:'Inter',sans-serif;min-height:100vh;disp
 .chip-label{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
 .chip-val{font-size:15px;color:var(--white);margin-top:4px}
 .progress{display:flex;gap:8px;margin-top:28px;justify-content:center}
-.dot-p{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;transition:background 0.3s}
-.dot-p.on{background:var(--gold)}
+.dot-p{width:24px;height:24px;border:0;padding:8px;border-radius:50%;background:rgba(255,255,255,0.5) content-box;background-clip:content-box;cursor:pointer;transition:background-color 0.3s}
+.dot-p.on{background-color:var(--gold)}
+.nav-btn:disabled{color:rgba(255,255,255,0.6);cursor:default}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .nav-row{display:flex;gap:12px;margin-top:14px}
 .nav-btn{background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.12);color:var(--white);border-radius:8px;padding:9px 22px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s}
 .nav-btn:hover{background:rgba(255,255,255,0.12)}
-.footer{margin-top:24px;font-size:12px;color:rgba(255,255,255,0.25)}
-.footer a{color:rgba(201,168,76,0.5);text-decoration:none}
+.footer{margin-top:24px;font-size:12px;color:rgba(255,255,255,0.75)}
+.footer a{color:var(--gold);text-decoration:underline}
 .av-wrap{display:flex;align-items:center;gap:14px;margin-bottom:20px}
 .av-face{width:56px;height:56px;border-radius:50%;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.4);flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center}
 .av-face svg{width:56px;height:56px}
 .av-caption{font-size:13px;color:var(--muted);text-align:left;line-height:1.5;max-width:340px;font-style:italic}
 .mouth{transition:d 0.1s}
-.mute-btn{background:none;border:0.5px solid rgba(255,255,255,0.15);border-radius:6px;color:rgba(255,255,255,0.35);font-size:11px;padding:4px 10px;cursor:pointer;font-family:'Inter',sans-serif;margin-left:auto;white-space:nowrap;transition:color 0.2s,border-color 0.2s}
+.mute-btn{background:none;border:0.5px solid rgba(255,255,255,0.15);border-radius:6px;color:rgba(255,255,255,0.8);font-size:12px;padding:4px 10px;cursor:pointer;font-family:'Inter',sans-serif;margin-left:auto;white-space:nowrap;transition:color 0.2s,border-color 0.2s}
 .mute-btn:hover{color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.35)}
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<main class="wrap">
+  <h1 class="sr">Vivat demo</h1>
   <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px">
-    <img src="/vivat-mark-real.png" alt="Vivat" height="36" style="display:block">
+    <img src="/vivat-mark-real.png" alt="" height="36" style="display:block">
     <span style="font-family:'Fraunces',serif;font-size:20px;font-weight:300;color:#C9A84C;letter-spacing:4px">VIVAT</span>
   </div>
 
   <div class="av-wrap" id="avwrap">
     <div class="av-face">
-      <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+      <svg aria-hidden="true" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
         <circle cx="21" cy="24" r="2.5" fill="#C9A84C" opacity="0.8"/>
         <circle cx="35" cy="24" r="2.5" fill="#C9A84C" opacity="0.8"/>
         <path id="mouth-path" d="M20 34 Q28 40 36 34" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
-    <div class="av-caption" id="av-caption">Welcome to Vivat.</div>
-    <button class="mute-btn" id="mute-btn" onclick="toggleMute()">🔇 Mute</button>
+    <div class="av-caption" id="av-caption" aria-live="polite">Welcome to Vivat.</div>
+    <button class="mute-btn" id="mute-btn" onclick="toggleMute()">🔊 Play sound</button>
   </div>
 
   <div class="card">
-    <a href="/" class="close-btn" title="Back to vivatai.org"><i class="ti ti-x"></i></a>
+    <a href="/" class="close-btn" aria-label="Back to vivatai.org"><i class="ti ti-x" aria-hidden="true"></i></a>
 
     <div class="scene active" id="s0">
       <img src="/vivat-logo-real.png" alt="Vivat" height="90" style="display:block;margin:0 auto 10px">
@@ -192,17 +197,17 @@ body{background:var(--navy);font-family:'Inter',sans-serif;min-height:100vh;disp
 
   </div>
 
-  <div class="progress" id="prog"></div>
+  <div class="progress" id="prog" role="group" aria-label="Choose a scene"></div>
   <div class="nav-row">
     <button class="nav-btn" id="prev" onclick="move(-1)">← Back</button>
     <button class="nav-btn" id="next" onclick="move(1)">Next →</button>
   </div>
   <div class="footer"><a href="/">vivatai.org</a> · <a href="/privacy.html">Privacy</a></div>
-</div>
+</main>
 
 <script>
 const TOTAL=6;
-let cur=0,chatDone=false,muted=false,mouthTimer=null;
+let cur=0,chatDone=false,muted=true,mouthTimer=null;
 
 const NARRATION=[
   "Welcome to Vivat — the AI front desk for institutions with more locations than staff to answer every question.",
@@ -250,7 +255,7 @@ function toggleMute(){
   if(muted){
     window.speechSynthesis&&window.speechSynthesis.cancel();
     stopMouth();
-    btn.textContent='🔊 Unmute';
+    btn.textContent='🔊 Play sound';
   } else {
     btn.textContent='🔇 Mute';
     speak(NARRATION[cur]);
@@ -261,20 +266,25 @@ function buildProg(){
   const p=document.getElementById('prog');
   p.innerHTML='';
   for(let i=0;i<TOTAL;i++){
-    const d=document.createElement('div');
+    const d=document.createElement('button');
+    d.type='button';
     d.className='dot-p'+(i===cur?' on':'');
+    d.setAttribute('aria-label','Scene '+(i+1)+' of '+TOTAL);
+    if(i===cur)d.setAttribute('aria-current','true');
     d.onclick=()=>goTo(i);
     p.appendChild(d);
   }
 }
 
 function goTo(n){
+  const onDot=document.activeElement&&document.activeElement.classList.contains('dot-p');
   document.getElementById('s'+cur).classList.remove('active');
   cur=n;
   document.getElementById('s'+cur).classList.add('active');
-  document.getElementById('prev').style.opacity=cur===0?'0.3':'1';
+  document.getElementById('prev').disabled=cur===0;
   document.getElementById('next').textContent=cur===TOTAL-1?'Restart →':'Next →';
   buildProg();
+  if(onDot)document.querySelectorAll('.dot-p')[cur].focus();
   speak(NARRATION[cur]);
   if(cur===3&&!chatDone)runChat();
 }
@@ -322,7 +332,7 @@ function addMsg(box,side,text){
 }
 
 buildProg();
-document.getElementById('prev').style.opacity='0.3';
+document.getElementById('prev').disabled=true;
 speak(NARRATION[0]);
 </script>
 </body>

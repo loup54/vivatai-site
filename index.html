@@ -15,6 +15,7 @@
     --navy: oklch(22% 0.055 258);
     --blue: oklch(40% 0.12 258);
     --gold: oklch(58% 0.13 68);
+    --gold-text: oklch(50% 0.115 68); /* small text: passes 4.5:1 */
     --gold-light: oklch(72% 0.1 72);
     --cream: oklch(97% 0.008 80);
     --ink: oklch(18% 0.025 258);
@@ -190,7 +191,7 @@
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-text);
     margin-bottom: 20px;
   }
 
@@ -238,7 +239,7 @@
     font-family: 'Fraunces', serif;
     font-size: 48px;
     font-weight: 300;
-    color: var(--border);
+    color: var(--muted);
     line-height: 1;
     margin-bottom: 20px;
   }
@@ -387,13 +388,15 @@
     .why-pillars { grid-template-columns: 1fr; gap: 32px; }
     footer { flex-direction: column; gap: 8px; text-align: center; }
   }
+  #why .section-label { color: oklch(76% 0.12 75); }
+  footer { --gold: oklch(50% 0.115 68); }
 </style>
 </head>
 <body>
 
 <nav>
   <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-    <img src="/vivat-mark-real.png" alt="Vivat" height="36" style="display:block">
+    <img src="/vivat-mark-real.png" alt="" height="36" style="display:block">
     <span style="font-family:'Fraunces',serif;font-size:20px;font-weight:300;color:var(--navy);letter-spacing:3px">VIVAT</span>
   </a>
   <div style="display:flex;gap:12px;align-items:center">
@@ -402,6 +405,8 @@
     <a href="#contact" class="nav-contact">Get in touch</a>
   </div>
 </nav>
+
+<main>
 
 <!-- HERO -->
 <section class="hero">
@@ -425,17 +430,17 @@
 
   <div class="how-grid">
     <div class="how-step">
-      <div class="step-num">01</div>
+       <div class="step-num" aria-hidden="true">01</div>
       <div class="step-title">Institution knowledge base</div>
       <p class="step-body">We load your timetables, policies, contacts, and events. Your information, your voice.</p>
     </div>
     <div class="how-step">
-      <div class="step-num">02</div>
+       <div class="step-num" aria-hidden="true">02</div>
       <div class="step-title">Any messaging channel</div>
       <p class="step-body">Families message via WhatsApp, Telegram, LINE, or Messenger. No app to download, no account to create.</p>
     </div>
     <div class="how-step">
-      <div class="step-num">03</div>
+       <div class="step-num" aria-hidden="true">03</div>
       <div class="step-title">Instant answers</div>
       <p class="step-body">Claude AI responds in the user's language, drawing only from your institution's verified information.</p>
     </div>
@@ -508,9 +513,11 @@
   </a>
 </section>
 
+</main>
+
 <footer>
   <div style="display:flex;align-items:center;gap:10px">
-    <img src="/vivat-mark-real.png" alt="Vivat" height="28" style="display:block">
+    <img src="/vivat-mark-real.png" alt="" height="28" style="display:block">
     <span style="font-family:'Fraunces',serif;font-size:16px;font-weight:300;color:var(--gold);letter-spacing:3px">VIVAT</span>
   </div>
   <p class="footer-copy">vivatai.org &nbsp;·&nbsp; <a href="/privacy.html" style="color: inherit;">Privacy</a> &nbsp;·&nbsp; Multi-Institution AI</p>
